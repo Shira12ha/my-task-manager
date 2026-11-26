@@ -1,32 +1,107 @@
-# React + TypeScript + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+# My To Do List
 
-Currently, two official plugins are available:
+## תיאור הפרויקט
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+אפליקציה לניהול משימות יומיות שנבנתה באמצעות
+React, TypeScript ו-Vite.
 
-## React Compiler
+האפליקציה מאפשרת למשתמש לנהל משימות,
+לעקוב אחר ההתקדמות שלו ולקבל ציטוטי השראה
+משרת חיצוני.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## יכולות המערכת
 
-## Expanding the Oxlint configuration
+- הוספת משימה חדשה עם כותרת ותיאור אופציונלי.
+- סימון משימה כהושלמה וביטול השלמה.
+- מחיקת משימות.
+- סינון משימות לפי מצב השלמה.
+- שמירת משימות באמצעות LocalStorage.
+- הצגת ציטוטי השראה באמצעות API חיצוני.
+- טיפול בשגיאות ובמצבי טעינה.
+- הצגת כמות המשימות ואחוזי ההתקדמות.
+- התאמה למסכים בגדלים שונים.
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+## טכנולוגיות
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+- React
+- TypeScript
+- Vite
+- CSS
+- LocalStorage
+- Fetch API
+
+## התקנה והרצה
+
+יש לפתוח את תיקיית הפרויקט בטרמינל ולהריץ:
+
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+לאחר מכן יש לפתוח את הכתובת המקומית
+שמופיעה בטרמינל.
+
+## מבנה הפרויקט
+
+- App.tsx - הקומפוננטה הראשית לניהול המשימות.
+- QuoteBox.tsx - קומפוננטה להצגת ציטוטי השראה.
+- types.ts - הגדרת ממשקים וטיפוסים.
+- App.css - עיצוב הקומפוננטות.
+- index.css - הגדרות עיצוב כלליות.
+- main.tsx - נקודת הכניסה לאפליקציה.
+
+## הסבר על הפונקציות
+
+### addTask
+
+מקבלת את נתוני המשימה משדות הקלט,
+בודקת שהכותרת אינה ריקה, יוצרת מזהה ייחודי
+ומוסיפה את המשימה למערך המשימות.
+
+### toggleTask
+
+מקבלת מזהה משימה ומשנה את מצב ההשלמה שלה
+באמצעות פעולת map.
+
+### deleteTask
+
+מקבלת מזהה משימה ומוחקת אותה ממערך
+המשימות באמצעות פעולת filter.
+
+### getFilteredTasks
+
+מחזירה את המשימות המתאימות לאפשרות
+הסינון שנבחרה על ידי המשתמש.
+
+### fetchQuote
+
+שולחת בקשה אסינכרונית לשרת חיצוני,
+מקבלת ציטוט ושם מחבר ומעדכנת את התצוגה.
+במקרה של כשל מוצגת הודעת שגיאה.
+
+## שימוש ב-useState
+
+משמש לניהול מצב המשימות, שדות הקלט,
+הסינון, הציטוט, מצב הטעינה והשגיאות.
+
+## שימוש ב-useEffect
+
+משמש לטעינת המשימות מהזיכרון המקומי,
+שמירת המשימות לאחר שינוי וטעינת ציטוט
+בעת פתיחת האפליקציה.
+
+## שימוש ב-TypeScript
+
+הפרויקט משתמש בממשקים ובטיפוסים
+מוגדרים מראש לצורך שמירה על תקינות הנתונים.
+
+## API חיצוני
+
+האפליקציה משתמשת ב-Quotable API
+לקבלת ציטוטי השראה.
+
+כתובת השרת:
+
+https://api.quotable.kurokeita.dev/api/quotes/random
