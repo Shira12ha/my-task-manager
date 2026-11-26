@@ -1,0 +1,277 @@
+
+.app-container {
+  max-width: 850px;
+  margin: 40px auto;
+  padding: 30px;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.subtitle {
+  color: #9875b9;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 4px;
+}
+
+.app-header h1 {
+  font-size: 42px;
+  color: #382b49;
+  margin: 10px 0;
+}
+
+.app-header p {
+  color: #80738d;
+}
+
+/* אזור ציטוט ההשראה */
+.quote-box {
+  background: linear-gradient(135deg, #e9ddff, #f9e4ed);
+  padding: 25px;
+  border-radius: 20px;
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.quote-box h2 {
+  margin-top: 0;
+  color: #634786;
+}
+
+.quote-content p {
+  font-size: 19px;
+  font-style: italic;
+  line-height: 1.7;
+}
+
+.quote-content span {
+  color: #80738d;
+}
+
+.quote-button {
+  background: white;
+  color: #634786;
+  margin-top: 20px;
+}
+
+/* כרטיסי נתונים */
+.stats-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  background: white;
+  padding: 20px 10px;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 4px 20px #39254c0a;
+}
+
+.stat-card h3 {
+  font-size: 30px;
+  color: #9875b9;
+  margin: 0;
+}
+
+.stat-card p {
+  font-size: 14px;
+  color: #80738d;
+  margin-bottom: 0;
+}
+
+/* פס התקדמות */
+.progress-section {
+  background: white;
+  padding: 20px;
+  border-radius: 16px;
+  margin-bottom: 25px;
+}
+
+.progress-title {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.progress-bar {
+  height: 12px;
+  background: #eee7f4;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #c7a6e5, #9875b9);
+  border-radius: 20px;
+  transition: width 0.4s ease;
+}
+
+/* הוספת משימות */
+.add-task-section,
+.tasks-section {
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  margin-bottom: 25px;
+  box-shadow: 0 4px 20px #39254c0a;
+}
+
+.add-task-section h2,
+.tasks-section h2 {
+  margin-top: 0;
+  font-size: 22px;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #e4dcec;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  background: #fcfaff;
+  color: #382b49;
+  outline: none;
+}
+
+input:focus,
+textarea:focus {
+  border-color: #9875b9;
+}
+
+textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.add-button {
+  width: 100%;
+  background: #9875b9;
+  color: white;
+  padding: 14px;
+}
+
+/* סינון משימות */
+.filter-buttons {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.filter-buttons button {
+  flex: 1;
+  background: #f4eff8;
+  color: #80738d;
+}
+
+.filter-buttons button.active {
+  background: #9875b9;
+  color: white;
+}
+
+/* רשימת המשימות */
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.task-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 18px;
+  background: #faf7fd;
+  border: 1px solid #eee7f4;
+  border-radius: 14px;
+}
+
+.task-card.completed {
+  background: #edf7ef;
+  border-color: #d5ead9;
+}
+
+.task-info {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.task-info h3 {
+  margin: 0 0 6px;
+}
+
+.task-info p {
+  color: #80738d;
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.task-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.complete-button {
+  background: #dcefe0;
+  color: #39784a;
+}
+
+.delete-button {
+  background: #fce5e9;
+  color: #b94d62;
+}
+
+.empty-message {
+  text-align: center;
+  color: #9a8ba6;
+  padding: 25px;
+}
+
+.error {
+  color: #b94d62;
+}
+
+footer {
+  text-align: center;
+  color: #9a8ba6;
+  font-size: 13px;
+  padding: 15px;
+}
+
+/* התאמה למסכים קטנים */
+@media (max-width: 600px) {
+  .app-container {
+    margin: 10px auto;
+    padding: 15px;
+  }
+
+  .app-header h1 {
+    font-size: 32px;
+  }
+
+  .stats-container {
+    gap: 8px;
+  }
+
+  .stat-card p {
+    font-size: 12px;
+  }
+
+  .task-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .task-actions button {
+    flex: 1;
+  }
+}
